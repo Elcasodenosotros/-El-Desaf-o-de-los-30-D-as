@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Desafío de los 30 Días</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #1a0f10;
+  --rose: #c4636a;
+  --blush: #e8a0a5;
+  --cream: #f5ede8;
+  --muted: #8c5a5e;
+  --gold: #c9a96e;
+  --deep: #2a1a1c;
+  --surface: #241418;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--cream); font-family:'Cormorant Garamond',serif; min-height:100vh; overflow-x:hidden; }
+body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events:none; z-index:999; opacity:0.4; }
+
+/* ── COVER ── */
+#cover { min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:48px 24px; text-align:center; background:radial-gradient(ellipse at 60% 30%, #6b2030 0%, #2a0d12 50%, var(--bg) 100%); position:relative; }
+#cover::after { content:''; position:absolute; inset:0; background:radial-gradient(circle at 20% 80%, rgba(196,99,106,0.12) 0%, transparent 60%); pointer-events:none; }
+
+.cover-badge { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.4em; text-transform:uppercase; color:var(--muted); border:1px solid rgba(196,99,106,0.3); padding:6px 20px; margin-bottom:48px; display:inline-block; position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s ease 0.2s forwards; }
+.cover-eyebrow { font-family:'Cormorant Garamond',serif; font-size:clamp(16px,4.5vw,26px); font-weight:300; font-style:italic; color:var(--blush); display:block; margin-bottom:8px; position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s ease 0.5s forwards; }
+.cover-big { font-family:'Playfair Display',serif; font-size:clamp(64px,20vw,140px); font-weight:700; color:var(--cream); line-height:0.85; letter-spacing:-3px; display:block; position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s ease 0.7s forwards; }
+.cover-sub { font-family:'Cormorant Garamond',serif; font-size:clamp(22px,6vw,40px); font-weight:300; font-style:italic; color:var(--gold); display:block; letter-spacing:0.1em; position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s ease 0.9s forwards; margin-bottom:8px; }
+.cover-line { width:1px; height:60px; background:linear-gradient(to bottom, transparent, var(--rose), transparent); margin:28px auto; opacity:0; animation:fadeIn 1s ease 1.3s forwards; }
+.cover-desc { font-size:clamp(15px,3.8vw,19px); font-style:italic; color:rgba(245,237,232,0.5); max-width:320px; line-height:1.8; position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s ease 1.5s forwards; margin-bottom:48px; }
+.cover-btn { background:transparent; border:1px solid var(--rose); color:var(--cream); font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; padding:16px 40px; cursor:pointer; transition:all 0.3s; position:relative; z-index:1; opacity:0; animation:fadeUp 0.8s ease 1.8s forwards; }
+.cover-btn:hover { background:var(--rose); color:var(--deep); }
+
+/* ── HOW IT WORKS ── */
+#howto { display:none; min-height:100vh; background:linear-gradient(160deg, #1f0e11 0%, #2d1318 100%); padding:60px 24px; flex-direction:column; align-items:center; }
+.section-tag { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.4em; color:var(--rose); text-transform:uppercase; display:block; margin-bottom:12px; text-align:center; }
+.section-title { font-family:'Playfair Display',serif; font-size:clamp(28px,8vw,52px); color:var(--cream); font-weight:700; text-align:center; margin-bottom:40px; }
+.how-cards { display:flex; flex-direction:column; gap:16px; max-width:480px; width:100%; margin-bottom:40px; }
+.how-card { background:rgba(196,99,106,0.07); border:1px solid rgba(196,99,106,0.2); border-left:3px solid var(--rose); padding:20px 24px; display:flex; gap:16px; align-items:flex-start; }
+.how-num { font-family:'Playfair Display',serif; font-size:36px; font-weight:700; color:rgba(196,99,106,0.3); line-height:1; flex-shrink:0; }
+.how-text h3 { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.3em; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+.how-text p { font-size:16px; font-style:italic; color:rgba(245,237,232,0.75); line-height:1.7; }
+.category-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:480px; width:100%; margin-bottom:40px; }
+.cat-item { background:rgba(255,255,255,0.04); border:1px solid rgba(196,99,106,0.15); padding:16px; text-align:center; }
+.cat-icon { font-size:24px; display:block; margin-bottom:8px; }
+.cat-name { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); }
+.start-btn { background:var(--rose); border:none; color:var(--cream); font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.25em; text-transform:uppercase; padding:18px 48px; cursor:pointer; transition:all 0.2s; max-width:480px; width:100%; }
+.start-btn:hover { background:var(--blush); color:var(--deep); }
+
+/* ── CALENDAR ── */
+#calendar { display:none; min-height:100vh; flex-direction:column; background:var(--bg); padding:32px 24px 48px; }
+.cal-header { text-align:center; margin-bottom:32px; }
+.cal-tag { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.4em; color:var(--rose); text-transform:uppercase; display:block; margin-bottom:8px; }
+.cal-title { font-family:'Playfair Display',serif; font-size:clamp(24px,7vw,40px); color:var(--cream); font-weight:700; margin-bottom:8px; }
+.cal-sub { font-size:15px; font-style:italic; color:var(--muted); }
+.days-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin-bottom:32px; }
+.day-btn { aspect-ratio:1; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:pointer; transition:all 0.2s; position:relative; }
+.day-btn:hover { border-color:var(--rose); background:rgba(196,99,106,0.08); }
+.day-btn.completed { background:rgba(196,99,106,0.15); border-color:var(--rose); }
+.day-btn.completed::after { content:'✓'; position:absolute; top:4px; right:6px; font-family:'Space Mono',monospace; font-size:8px; color:var(--rose); }
+.day-btn.active { border-color:var(--gold); background:rgba(201,169,110,0.1); }
+.day-num { font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.1em; color:var(--muted); margin-bottom:4px; }
+.day-icon { font-size:18px; }
+.progress-section { background:rgba(196,99,106,0.06); border:1px solid rgba(196,99,106,0.15); padding:20px; margin-bottom:24px; }
+.prog-label { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.3em; text-transform:uppercase; color:var(--muted); margin-bottom:12px; display:flex; justify-content:space-between; }
+.prog-track { height:3px; background:rgba(255,255,255,0.08); margin-bottom:12px; }
+.prog-fill { height:100%; background:linear-gradient(to right, var(--rose), var(--gold)); transition:width 0.8s ease; }
+.prog-cats { display:flex; gap:16px; flex-wrap:wrap; }
+.prog-cat { font-family:'Space Mono',monospace; font-size:8px; letter-spacing:0.2em; text-transform:uppercase; color:var(--muted); }
+.prog-cat span { color:var(--cream); }
+
+/* ── DAY DETAIL ── */
+#day-detail { display:none; min-height:100vh; flex-direction:column; background:var(--bg); }
+.detail-header { padding:24px 24px 0; display:flex; align-items:center; gap:16px; }
+.back-btn { background:transparent; border:1px solid rgba(255,255,255,0.1); color:var(--muted); font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.2em; padding:10px 18px; cursor:pointer; transition:all 0.2s; }
+.back-btn:hover { border-color:var(--rose); color:var(--cream); }
+.detail-day-label { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.4em; text-transform:uppercase; color:var(--rose); }
+
+.detail-body { flex:1; padding:32px 24px; }
+.detail-cat { font-family:'Space Mono',monospace; font-size:9px; letter-spacing:0.4em; text-transform:uppercase; margin-bottom:12px; display:block; }
+.detail-cat.fisico { color:#e8a0a5; }
+.detail-cat.pregunta { color:#a0c4e8; }
+.detail-cat.actividad { color:#a0e8b8; }
+.detail-cat.sorpresa { color:var(--gold); }
+
+.detail-card { background:rgba(255,255,255,0.03); border:1px solid rgba(196,99,106,0.2); padding:32px 24px; margin-bottom:24px; position:relative; }
+.detail-icon { font-size:40px; display:block; margin-bottom:20px; }
+.detail-title { font-family:'Playfair Display',serif; font-size:clamp(22px,6vw,34px); font-weight:700; font-style:italic; color:var(--cream); line-height:1.3; margin-bottom:16px; }
+.detail-desc { font-size:clamp(15px,3.8vw,18px); font-style:italic; color:rgba(245,237,232,0.7); line-height:1.8; margin-bottom:20px; }
+.detail-how { background:rgba(196,99,106,0.08); border-left:2px solid var(--rose); padding:16px 18px; }
+.detail-how-label { font-family:'Space Mono',monospace; font-size:8px; letter-spacing:0.3em; text-transform:uppercase; color:var(--rose); margin-bottom:8px; display:block; }
+.detail-how-text { font-size:15px; font-style:italic; color:rgba(245,237,232,0.65); line-height:1.7; }
+
+.detail-actions { display:flex; gap:12px; padding:0 24px 40px; }
+.complete-btn { flex:2; background:var(--rose); border:none; color:var(--cream); font-family:'Space Mono',monospace; font-size:11px; letter-spacing:0.2em; text-transform:uppercase; padding:16px; cursor:pointer; transition:all 0.2s; }
+.complete-btn:hover { background:var(--blush); color:var(--deep); }
+.complete-btn.done { background:rgba(196,99,106,0.2); border:1px solid var(--rose); color:var(--rose); cursor:default; }
+.skip-btn { flex:1; background:transparent; border:1px solid rgba(255,255,255,0.1); color:var(--muted); font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; padding:16px; cursor:pointer; transition:all 0.2s; }
+.skip-btn:hover { border-color:var(--rose); color:var(--cream); }
+
+/* ── CELEBRATION ── */
+#celebration { display:none; min-height:100vh; flex-direction:column; align-items:center; justify-content:center; padding:48px 24px; text-align:center; background:radial-gradient(ellipse at 50% 30%, #3d1420 0%, var(--bg) 60%); }
+.cel-icon { font-size:64px; margin-bottom:24px; }
+.cel-title { font-family:'Playfair Display',serif; font-size:clamp(36px,10vw,72px); font-weight:700; color:var(--cream); margin-bottom:12px; line-height:1; }
+.cel-sub { font-size:20px; font-style:italic; color:var(--muted); margin-bottom:40px; }
+.cel-box { background:rgba(196,99,106,0.08); border:1px solid rgba(196,99,106,0.25); border-top:3px solid var(--rose); padding:28px 24px; max-width:400px; width:100%; margin-bottom:32px; }
+.cel-box p { font-size:17px; font-style:italic; color:rgba(245,237,232,0.75); line-height:1.8; }
+.cel-quote { font-size:16px; font-style:italic; color:rgba(245,237,232,0.4); line-height:1.8; max-width:340px; border-left:2px solid var(--rose); padding-left:20px; text-align:left; margin-bottom:32px; }
+.restart-btn { background:transparent; border:1px solid rgba(255,255,255,0.15); color:var(--muted); font-family:'Space Mono',monospace; font-size:10px; letter-spacing:0.3em; text-transform:uppercase; padding:14px 32px; cursor:pointer; transition:all 0.2s; }
+.restart-btn:hover { border-color:var(--rose); color:var(--cream); }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes cardIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+.card-in { animation:cardIn 0.4s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div id="cover">
+  <span class="cover-badge">Una experiencia para parejas</span>
+  <span class="cover-eyebrow">el desafío de los</span>
+  <span class="cover-big">30</span>
+  <span class="cover-sub">días</span>
+  <div class="cover-line"></div>
+  <p class="cover-desc">Treinta días. Treinta momentos. Una relación que no para de crecer.</p>
+  <button class="cover-btn" onclick="showScreen('howto')">Comenzar el desafío →</button>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="howto">
+  <span class="section-tag">Antes de empezar</span>
+  <h2 class="section-title">Cómo funciona</h2>
+  <div class="how-cards">
+    <div class="how-card">
+      <div class="how-num">01</div>
+      <div class="how-text">
+        <h3>Un día, un desafío</h3>
+        <p>Cada día tienen una acción diferente. Puede ser un reto físico, una pregunta profunda, una actividad juntos o una sorpresa especial.</p>
+      </div>
+    </div>
+    <div class="how-card">
+      <div class="how-num">02</div>
+      <div class="how-text">
+        <h3>Háganlo de verdad</h3>
+        <p>No es un juego para mirar — es para vivir. El desafío del día vale solo si lo completan los dos juntos.</p>
+      </div>
+    </div>
+    <div class="how-card">
+      <div class="how-num">03</div>
+      <div class="how-text">
+        <h3>Marquen como completado</h3>
+        <p>Cuando terminen el desafío del día, marquenlo. Al final de los 30 días van a ver cuánto construyeron juntos.</p>
+      </div>
+    </div>
+  </div>
+  <div class="category-grid">
+    <div class="cat-item"><span class="cat-icon">🌹</span><span class="cat-name">Retos físicos</span></div>
+    <div class="cat-item"><span class="cat-icon">💬</span><span class="cat-name">Preguntas íntimas</span></div>
+    <div class="cat-item"><span class="cat-icon">✨</span><span class="cat-name">Actividades juntos</span></div>
+    <div class="cat-item"><span class="cat-icon">🎁</span><span class="cat-name">Sorpresas</span></div>
+  </div>
+  <button class="start-btn" onclick="showScreen('calendar')">Ver los 30 días →</button>
+</div>
+
+<!-- CALENDAR -->
+<div id="calendar">
+  <div class="cal-header">
+    <span class="cal-tag">Tu desafío</span>
+    <h2 class="cal-title">Los 30 días</h2>
+    <p class="cal-sub">Tocá cualquier día para ver el desafío</p>
+  </div>
+  <div class="progress-section">
+    <div class="prog-label">
+      <span>Progreso</span>
+      <span id="prog-text">0 de 30 días</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="prog-cats">
+      <div class="prog-cat">🌹 Físicos <span id="cnt-f">0</span></div>
+      <div class="prog-cat">💬 Preguntas <span id="cnt-p">0</span></div>
+      <div class="prog-cat">✨ Actividades <span id="cnt-a">0</span></div>
+      <div class="prog-cat">🎁 Sorpresas <span id="cnt-s">0</span></div>
+    </div>
+  </div>
+  <div class="days-grid" id="days-grid"></div>
+</div>
+
+<!-- DAY DETAIL -->
+<div id="day-detail">
+  <div class="detail-header">
+    <button class="back-btn" onclick="showScreen('calendar')">← Volver</button>
+    <span class="detail-day-label" id="detail-day-label">Día 1</span>
+  </div>
+  <div class="detail-body">
+    <span class="detail-cat" id="detail-cat">—</span>
+    <div class="detail-card card-in">
+      <span class="detail-icon" id="detail-icon">—</span>
+      <div class="detail-title" id="detail-title">—</div>
+      <div class="detail-desc" id="detail-desc">—</div>
+      <div class="detail-how">
+        <span class="detail-how-label">Cómo hacerlo</span>
+        <div class="detail-how-text" id="detail-how">—</div>
+      </div>
+    </div>
+  </div>
+  <div class="detail-actions">
+    <button class="skip-btn" onclick="showScreen('calendar')">← Volver al calendario</button>
+    <button class="complete-btn" id="complete-btn" onclick="completeDay()">✓ Completado hoy</button>
+  </div>
+</div>
+
+<!-- CELEBRATION -->
+<div id="celebration">
+  <div class="cel-icon">🌹</div>
+  <h2 class="cel-title">¡30 días!</h2>
+  <p class="cel-sub">lo lograron juntos</p>
+  <div class="cel-box">
+    <p>Completaron 30 desafíos. 30 momentos que eligieron vivir juntos. Eso no es poco — la mayoría de las parejas nunca llega hasta acá.</p>
+  </div>
+  <div class="cel-quote">"Una relación no se cuida sola. Ustedes eligieron cuidarla, día a día, durante un mes entero."</div>
+  <button class="restart-btn" onclick="location.reload()">↺ Empezar de nuevo</button>
+</div>
+
+<script>
+const days = [
+  // FÍSICOS 🌹
+  { cat:'fisico', icon:'🌹', title:'El abrazo de 2 minutos', desc:'Párense frente a frente, abrácense fuerte y no se suelten durante dos minutos completos. Sin teléfono, sin hablar. Solo estar.', how:'Pongan un temporizador. Al principio puede parecer raro. A los 45 segundos algo cambia. Déjenlo pasar.' },
+  { cat:'pregunta', icon:'💬', title:'¿Qué te da más miedo perder?', desc:'Una pregunta que casi nadie le hace a su pareja. La respuesta dice más de la persona que años de conversaciones superficiales.', how:'Respondan los dos. Sin interrumpir. Sin minimizar lo que dice el otro. Solo escuchar.' },
+  { cat:'actividad', icon:'✨', title:'Cocinen juntos sin receta', desc:'Elijan ingredientes al azar de la heladera y cocinen algo juntos sin buscar ninguna receta. El resultado no importa — el proceso sí.', how:'Nada de teléfonos en la cocina. Música que les guste. Uno propone, el otro decide.' },
+  { cat:'sorpresa', icon:'🎁', title:'Un mensaje escondido', desc:'Escribile a tu pareja un mensaje en papel y escóndelo en algún lugar que sepa que va a encontrar hoy. Sin firma, pero que sea obvio que es tuyo.', how:'Puede ser en el espejo, en el bolsillo de su ropa, en el libro que está leyendo. Una línea alcanza.' },
+  { cat:'fisico', icon:'🌹', title:'El masaje de 10 minutos', desc:'5 minutos cada uno. Sin hablar de trabajo ni del día. Solo dar y recibir. Nada más.', how:'Turnen el cronómetro. Quien recibe, cierra los ojos. Quien da, se concentra en el otro.' },
+  { cat:'pregunta', icon:'💬', title:'¿Cuál fue el momento en que más te sentiste visto/a por mí?', desc:'No el más feliz, sino el que más les hizo sentir que el otro realmente los veía como son.', how:'Tómense su tiempo. Esta pregunta a veces tarda en responderse bien.' },
+  { cat:'actividad', icon:'✨', title:'Noche sin pantallas', desc:'Una hora — solo una — completamente sin teléfonos, televisión ni pantallas. Hagan lo que quieran en ese tiempo.', how:'Dejen los teléfonos en otra habitación. Lo que surja en esa hora es lo que realmente tienen entre ustedes.' },
+  { cat:'sorpresa', icon:'🎁', title:'Su canción favorita del otro', desc:'Cada uno elige la canción que más asocia con el otro y se la dedica hoy. Explíquenle por qué esa canción les recuerda a ellos.', how:'No tiene que ser romántica. Puede ser la canción que siempre pone en el auto o la que tararea en la ducha.' },
+  { cat:'fisico', icon:'🌹', title:'Bailen en casa', desc:'Una canción entera, pegados, en la sala. No importa si no saben bailar. De hecho, mejor si no saben.', how:'Quien menos ganas tenga, elige la canción. Obligatorio terminar los tres minutos completos.' },
+  { cat:'pregunta', icon:'💬', title:'¿Qué esperabas de esta relación que superó tus expectativas?', desc:'Las relaciones casi nunca son lo que esperábamos. A veces son mucho más en lugares que no anticipamos.', how:'Respondan con honestidad. Esto puede volverse muy bonito muy rápido.' },
+  { cat:'actividad', icon:'✨', title:'Carta al otro en 10 años', desc:'Cada uno escribe una carta dirigida al otro en 10 años. ¿Qué le quieren decir a esa versión futura?', how:'No la lean todavía. Guárdenlas en un sobre sellado con la fecha. Para cuando llegue el momento.' },
+  { cat:'sorpresa', icon:'🎁', title:'El desayuno especial', desc:'Mañana a la mañana, prepárale el desayuno exacto que saben que más le gusta. Sin avisar. Solo hacerlo.', how:'Esto se planifica hoy, se ejecuta mañana. Si ya es de noche, busquen los ingredientes antes de dormir.' },
+  { cat:'fisico', icon:'🌹', title:'Mirarse a los ojos — 4 minutos', desc:'Siéntense frente a frente y mírensse a los ojos durante cuatro minutos completos. Sin reírse. Sin apartar la mirada.', how:'Los primeros 60 segundos son los más difíciles. Después de dos minutos, casi todos sienten algo que no esperaban.' },
+  { cat:'pregunta', icon:'💬', title:'¿Qué parte de vos te cuesta mostrarme?', desc:'La versión de nosotros que más ocultamos es también la que más necesita ser vista. Esta pregunta abre esa puerta.', how:'Vayan despacio. No presionen. Si el otro necesita tiempo, dénle tiempo.' },
+  { cat:'actividad', icon:'✨', title:'Un paseo sin destino', desc:'Salgan a caminar sin un lugar al que ir. Decidan en cada esquina adónde doblar. Caminen hasta que quieran volver.', how:'Sin auriculares. Sin teléfono en la mano. Solo caminar y hablar — o no hablar. Lo que surja.' },
+  { cat:'sorpresa', icon:'🎁', title:'Tres cosas que admirás', desc:'Hoy, en algún momento del día, dile al otro tres cosas específicas que admirás de ellos. No generales — específicas.', how:'"Te admiro" es lindo. "Admiro cómo manejás X situación que a mí me costaría" es mucho más poderoso.' },
+  { cat:'fisico', icon:'🌹', title:'Dormir abrazados toda la noche', desc:'Esta noche, sin importar cómo duerman normalmente, duerman en contacto — una mano, un pie, lo que sea.', how:'Suena simple. Para muchas parejas es algo que dejaron de hacer sin darse cuenta.' },
+  { cat:'pregunta', icon:'💬', title:'¿Qué necesitás de mí que nunca me pediste?', desc:'Casi todos tenemos algo que necesitamos de nuestra pareja y que nunca terminamos de pedir. Hoy es el día.', how:'Escuchen sin ponerse defensivos. Lo que el otro necesita no es una crítica — es una oportunidad.' },
+  { cat:'actividad', icon:'✨', title:'Noche de juegos', desc:'Un juego de mesa, cartas, o cualquier juego que tengan en casa. Dos horas, competencia real, ninguno deja ganar al otro.', how:'La competencia sana es una forma de conectar que pocas parejas usan. Jueguen en serio.' },
+  { cat:'sorpresa', icon:'🎁', title:'Reproducí el primer plan que tuvieron', desc:'¿Cuál fue su primera salida o plan juntos? Hoy, reprodúzcanlo lo más fielmente que puedan.', how:'No tiene que ser idéntico. La intención es lo que cuenta.' },
+  { cat:'fisico', icon:'🌹', title:'El beso de 30 segundos', desc:'Un beso completo, de 30 segundos mínimo, sin apuro, sin que ninguno se aparte antes. A la mitad del día, cuando menos lo esperen.', how:'Sin contexto romántico necesario. En la cocina, en el pasillo. Solo detenerse y elegir ese momento.' },
+  { cat:'pregunta', icon:'💬', title:'¿Cuándo fue la última vez que te sentiste completamente feliz con nosotros?', desc:'No el mejor día de tu vida — sino el último momento en que pensaste "estoy exactamente donde quiero estar".', how:'Si la respuesta tarda en venir, no es necesariamente malo. Pueden explorar juntos por qué.' },
+  { cat:'actividad', icon:'✨', title:'Construyan algo juntos', desc:'Armen un rompecabezas, monten un mueble, planten algo, o creen cualquier cosa que quede como objeto físico al final.', how:'El proceso importa más que el resultado. Observen cómo trabajan juntos.' },
+  { cat:'sorpresa', icon:'🎁', title:'El álbum de hoy', desc:'Durante este día, tómense fotos juntos en al menos cinco momentos diferentes. Al final del día, véanlas juntos.', how:'No para las redes. Para ustedes. La vida cotidiana fotografiada se vuelve extraordinaria.' },
+  { cat:'fisico', icon:'🌹', title:'Cabeza en el regazo', desc:'Durante una hora, uno apoya la cabeza en el regazo del otro mientras ven algo, leen, o simplemente están. Después cambien.', how:'Una hora puede parecer mucho. No lo es. Y después del cambio, los dos sienten algo diferente.' },
+  { cat:'pregunta', icon:'💬', title:'¿Qué decisión tomamos juntos de la que más orgulloso/a estás?', desc:'Las parejas toman miles de decisiones. Pocas veces se detienen a celebrar las que salieron bien.', how:'Puede ser algo pequeño o algo enorme. La escala no importa — importa el orgullo compartido.' },
+  { cat:'actividad', icon:'✨', title:'Un día sin quejas', desc:'Durante este día completo, ninguno de los dos se queja de nada — ni de trabajo, tráfico, clima, ni nada externo. Solo observen.', how:'Cuando sientan ganas de quejarse, reemplácenlo por algo que les guste del momento actual. Es más difícil de lo que parece.' },
+  { cat:'sorpresa', icon:'🎁', title:'El menú especial', desc:'Uno de los dos prepara la cena favorita del otro, o pide lo que sabe que más le gusta, sin que el otro sepa hasta que esté listo.', how:'No tiene que ser elaborado. Un plato hecho con intención vale más que una cena costosa sin ella.' },
+  { cat:'fisico', icon:'🌹', title:'El abrazo de bienvenida', desc:'Hoy, cada vez que se vean después de haber estado separados — aunque sea 20 minutos — salúdense con un abrazo real. Siempre.', how:'Parecen hábito fácil. La mayoría de las parejas dejó de hacerlo. Noten la diferencia al final del día.' },
+  { cat:'pregunta', icon:'💬', title:'¿Qué querés que sepas de mí que todavía no sé?', desc:'El día 30. La pregunta más importante. Después de un mes de desafíos, ¿qué queda por decir?', how:'Tómense el tiempo que necesiten. No hay respuesta incorrecta. Este día es para celebrar lo que construyeron.' },
+];
+
+const catColors = { fisico:'#e8a0a5', pregunta:'#a0c4e8', actividad:'#a0e8b8', sorpresa:'#c9a96e' };
+const catLabels = { fisico:'🌹 Reto físico', pregunta:'💬 Pregunta íntima', actividad:'✨ Actividad juntos', sorpresa:'🎁 Sorpresa especial' };
+const catIcons = { fisico:'🌹', pregunta:'💬', actividad:'✨', sorpresa:'🎁' };
+
+let completed = JSON.parse(localStorage.getItem('desafio30') || '[]');
+let currentDay = 0;
+
+function showScreen(id) {
+  ['cover','howto','calendar','day-detail','celebration'].forEach(s=>{ const el=document.getElementById(s); if(el) el.style.display='none'; });
+  const t=document.getElementById(id);
+  if(t){ t.style.display='flex'; t.style.flexDirection='column'; window.scrollTo(0,0); }
+  if(id==='calendar') renderCalendar();
+}
+
+function renderCalendar() {
+  const grid=document.getElementById('days-grid');
+  grid.innerHTML='';
+  days.forEach((d,i)=>{
+    const btn=document.createElement('button');
+    btn.className='day-btn'+(completed.includes(i)?' completed':'');
+    btn.innerHTML=`<span class="day-num">${String(i+1).padStart(2,'0')}</span><span class="day-icon">${d.icon}</span>`;
+    btn.onclick=()=>openDay(i);
+    grid.appendChild(btn);
+  });
+  updateProgress();
+}
+
+function updateProgress() {
+  const total=completed.length;
+  document.getElementById('prog-text').textContent=`${total} de 30 días`;
+  document.getElementById('prog-fill').style.width=(total/30*100)+'%';
+  const counts={fisico:0,pregunta:0,actividad:0,sorpresa:0};
+  completed.forEach(i=>counts[days[i].cat]++);
+  document.getElementById('cnt-f').textContent=counts.fisico;
+  document.getElementById('cnt-p').textContent=counts.pregunta;
+  document.getElementById('cnt-a').textContent=counts.actividad;
+  document.getElementById('cnt-s').textContent=counts.sorpresa;
+  if(total===30) setTimeout(()=>showScreen('celebration'),600);
+}
+
+function openDay(i) {
+  currentDay=i;
+  const d=days[i];
+  document.getElementById('detail-day-label').textContent=`Día ${i+1} de 30`;
+  const catEl=document.getElementById('detail-cat');
+  catEl.textContent=catLabels[d.cat];
+  catEl.className='detail-cat '+d.cat;
+  document.getElementById('detail-icon').textContent=d.icon;
+  document.getElementById('detail-title').textContent=d.title;
+  document.getElementById('detail-desc').textContent=d.desc;
+  document.getElementById('detail-how').textContent=d.how;
+  const btn=document.getElementById('complete-btn');
+  if(completed.includes(i)){ btn.textContent='✓ Ya completado'; btn.className='complete-btn done'; }
+  else { btn.textContent='✓ Completado hoy'; btn.className='complete-btn'; }
+  showScreen('day-detail');
+}
+
+function completeDay() {
+  if(!completed.includes(currentDay)){
+    completed.push(currentDay);
+    localStorage.setItem('desafio30',JSON.stringify(completed));
+  }
+  showScreen('calendar');
+}
+
+// Init
+renderCalendar();
+</script>
+</body>
+</html>
+
